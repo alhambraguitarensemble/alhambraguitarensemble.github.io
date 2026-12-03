@@ -106,7 +106,7 @@
   TRACKS.forEach(([no, title, file], i) => {
     const li = document.createElement('li');
     li.innerHTML = '<span class="no"></span><span class="title"></span>' +
-      '<a class="dl" download>다운로드</a>';
+      '<a class="dl" download>선택</a>';
     li.querySelector('.no').textContent = no;
     li.querySelector('.title').textContent = title;
     const dl = li.querySelector('.dl');
