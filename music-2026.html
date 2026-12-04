@@ -47,8 +47,6 @@
     .no { width: 2.6em; color: #999; font-size: .9em; flex-shrink: 0; }
     li.active .no { color: #f3d9cc; }
     .title { flex: 1; }
-    .dl { font-size: .85em; color: #0044cc; text-decoration: none; }
-    li.active .dl { color: #fff; }
     footer { margin: 48px 0 20px; text-align: center; font-size: .85em; color: #777; }
     @media (max-width: 600px) {
       header h1 { font-size: 1.6em; }
@@ -69,7 +67,7 @@
       <div class="now" id="now">곡을 선택하세요</div>
       <div class="controls">
         <button type="button" id="prev" aria-label="이전 곡">⏮</button>
-        <audio id="audio" controls preload="none"></audio>
+        <audio id="audio" controls controlsList="nodownload" preload="none" oncontextmenu="return false"></audio>
         <button type="button" id="next" aria-label="다음 곡">⏭</button>
       </div>
       <label class="opts"><input type="checkbox" id="autoNext" checked> 다음 곡 자동 재생</label>
@@ -105,13 +103,9 @@
 
   TRACKS.forEach(([no, title, file], i) => {
     const li = document.createElement('li');
-    li.innerHTML = '<span class="no"></span><span class="title"></span>' +
-      '<a class="dl" download>선택</a>';
+    li.innerHTML = '<span class="no"></span><span class="title"></span>';
     li.querySelector('.no').textContent = no;
     li.querySelector('.title').textContent = title;
-    const dl = li.querySelector('.dl');
-    dl.href = file;
-    dl.addEventListener('click', e => e.stopPropagation());
     li.addEventListener('click', () => play(i));
     list.appendChild(li);
   });
